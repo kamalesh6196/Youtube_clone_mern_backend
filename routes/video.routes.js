@@ -35,3 +35,45 @@ router.get("/",async(req,res)=>{
     }
 })
 
+// Get Single video
+router.get("/:id",async(req,res)=>{
+    try{
+        let video = await VideoModel.findById(req.params.id)
+
+        return res.status(200).json({video})
+    }
+    catch(err){
+        return res.status(500).json({msg : "Error fetching video"})
+    }
+})
+
+// Update Video by id
+router.put("/:id", verifyToken, async(req,res)=>{
+    try{
+        let updatedVideo = await VideoModel.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            {new : true}
+        )
+        return res.status(200).json({
+            msg : "video updated",
+            updatedVideo
+        })
+    }
+    catch(err){
+        return res.status(500).json({msg : "error updating video"})
+    }
+})
+
+// Delete Video 
+router.delete("/:id", verifyToken, async(req,res)=>{
+    try{
+        await VideoModel.findByIdAndDelete(req.params.id)
+
+        return res.status(200).json({msg : "Video deleted"})
+    }
+    catch(err){
+        return res.status(500).json({msg : "Error deleting video"})
+    }
+})
+
