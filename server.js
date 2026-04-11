@@ -4,6 +4,7 @@ import dotenv from "dotenv"
 import connectDB from "./config/db.js"
 
 import authRouter from "./routes/auth.routes.js"
+import videoRouter from "./routes/video.routes.js"
 
 dotenv.config()
 
@@ -13,8 +14,11 @@ app.use(cors())
 app.use(express.json())
 
 connectDB()
-
+// connecting app with authRouter
 app.use("/auth",authRouter)
+
+// connecting app with videorouter
+app.use("/videos", videoRouter)
 
 app.get("/", (req,res)=>{
     res.send("API working")

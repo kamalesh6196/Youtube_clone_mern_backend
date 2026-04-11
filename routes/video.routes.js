@@ -77,3 +77,34 @@ router.delete("/:id", verifyToken, async(req,res)=>{
     }
 })
 
+// Search By Title
+router.get("/search/title", async(req,res)=>{
+    try{
+        let {q} = req.query
+
+        let videos = await VideoModel.find({
+            title : {$regex : q, $options : "i"}
+        })
+
+        return res.status(200).json({videos})
+    }
+    catch(err){
+        res.status(500).json({msg : "search error"})
+    }
+})
+
+// FIlter By category
+router.get("/filter/category", async(req,res)=>{
+    try{
+        let {category} = req.query
+        
+        let videos = await VideoModel.find({category})
+
+        return res.status(200).json({videos})
+    }
+    catch(err){
+        return res.status(500).json({msg : "filter error"})
+    }
+})
+
+export default router
