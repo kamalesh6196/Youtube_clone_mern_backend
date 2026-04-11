@@ -42,6 +42,43 @@ router.post("/register", async(req,res)=>{
 
 })
 
+// LOGIN
+router.post("/login", async(req,res)=>{
 
+    try{
+
+        let {email,password} = req.body
+
+        let user = await UserModel.findOne({email})
+
+        if(!user){
+            return res.status(400).json({msg:"user not found"})
+        }
+
+        let isMatch = await bcrypt.compare(password,user.password)
+
+        if(!isMatch){
+            return res.status(400).json({msg:"invalid password"})
+        }
+
+        let token = jwt.sign(
+            {userId:user._id},
+            process.env.JWT_SECRET,
+            {expiresIn:"7d"}
+        )
+
+        return res.status(200).json({
+            msg:"login success",
+            token,
+            username:user.username
+        })
+
+    }
+
+    catch(err){
+        return res.status(500).json({msg:"error in login"})
+    }
+
+})
 
 export default router
