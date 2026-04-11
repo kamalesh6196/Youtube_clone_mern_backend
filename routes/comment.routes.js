@@ -38,3 +38,29 @@ router.post("/create", verifyToken, async(req,res)=>{
       }
  })
 
+//  update comment
+router.put("/:id", verifyToken, async(req,res)=>{
+    try{
+        let updatedComment = await CommentModel.findByIdAndUpdate(
+            req.params.id, {text : req.body.text}, {new : true}
+        )
+        return res.status(200).json({msg : "comment updated",updatedComment} )
+    }
+    catch(err){
+        return res.status(500).json({msg : "error updating comment"})
+    }
+})
+
+// Delete Comment
+router.delete("/:id", verifyToken, async(req,res)=>{
+    try{
+        await CommentModel.findByIdAndDelete(req.params.id)
+
+        return res.status(200).json({msg : "comment deleted"})
+    }
+    catch(err){
+        return res.status(500).json({msg : "error deleting comment"})
+    }
+})
+
+export default router
