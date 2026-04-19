@@ -25,17 +25,6 @@ router.post("/create", verifyToken, async(req, res)=>{
         return res.status(500).json({msg : "error creating channel"})
     }
 }) 
-// GET Channel Details
-router.get("/:id", async(req,res)=>{
-    try{
-        let channel = await ChannelModel.findById(req.params.id).populate("videos")
-
-        return res.status(200).json({channel})
-    }
-    catch(err){
-        return res.status(500).json({msg : "error fetching channel"})
-    }
-})
 
 // GET channel videos
 router.get("/videos/:channelId", async(req,res)=>{
@@ -50,6 +39,20 @@ router.get("/videos/:channelId", async(req,res)=>{
         return res.status(500).json({msg : "error fetching videos"})
     }
 })
+
+// GET Channel Details
+router.get("/:id", async(req,res)=>{
+    try{
+        let channel = await ChannelModel.findById(req.params.id).populate("videos")
+
+        return res.status(200).json({channel})
+    }
+    catch(err){
+        return res.status(500).json({msg : "error fetching channel"})
+    }
+})
+
+
 
 
 export default router

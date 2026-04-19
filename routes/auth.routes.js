@@ -9,7 +9,7 @@ const router = express.Router()
 // REGISTER
 router.post("/register", async(req,res)=>{
 
-    try{
+    try{  
 
         let {username,email,password} = req.body
 

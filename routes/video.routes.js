@@ -107,4 +107,39 @@ router.get("/filter/category", async(req,res)=>{
     }
 })
 
+// LIKE VIDEO
+router.put("/like/:id", async(req,res)=>{
+
+    let video = await VideoModel.findByIdAndUpdate(
+
+        req.params.id,
+
+        {$inc:{likes:1}},
+
+        {new:true}
+
+    )
+
+    res.json(video)
+
+})
+
+
+// DISLIKE VIDEO
+router.put("/dislike/:id", async(req,res)=>{
+
+    let video = await VideoModel.findByIdAndUpdate(
+
+        req.params.id,
+
+        {$inc:{dislikes:1}},
+
+        {new:true}
+
+    )
+
+    res.json(video)
+
+})
+
 export default router
